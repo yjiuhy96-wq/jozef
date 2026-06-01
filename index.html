@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YH Directory | Eng Youssef Hassan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #f59e0b;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #f59e0b;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #f59e0b;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 span {
+            color: #f59e0b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            padding: 3rem 2rem;
+            background: #1e293b;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f59e0b;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+        }
+
+        /* Search & Filter */
+        .search-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: #334155;
+            color: #f1f5f9;
+            font-size: 1rem;
+        }
+
+        #searchInput::placeholder {
+            color: #94a3b8;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: #334155;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .resource-card {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #334155;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: #f59e0b;
+        }
+
+        .resource-category {
+            display: inline-block;
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .resource-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-desc {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            color: #f59e0b;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: #0f172a;
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .stats {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🏗️ YH Directory</h1>
+                <p>Engineering Resources Hub | Eng Youssef Hassan</p>
+            </div>
+            <div class="nav">
+                <a href="#">الرئيسية</a>
+                <a href="#">الموارد</a>
+                <a href="https://linkedin.com/in/youssefhassan" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>مرحبًا بك في <span>YH Directory</span></h1>
+        <p>أكبر دليل مجاني للمصادر الهندسية - شهادات، كورسات، كتب، قوالب مشاريع، منح تدريبية</p>
+        <div class="badge">✨ تم إنشاؤه بواسطة المهندس Youssef Hassan</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number" id="resourceCount">0</div>
+            <div class="stat-label">مورد هندسي</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">مجالات هندسية</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">مجاني</div>
+            <div class="stat-label">للجميع</div>
+        </div>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 ابحث عن كورس، شهادة، كتاب، أو منحة...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">الكل</button>
+            <button class="filter-btn" data-category="certificate">شهادات مجانية</button>
+            <button class="filter-btn" data-category="youtube">قنوات يوتيوب</button>
+            <button class="filter-btn" data-category="book">كتب PDF</button>
+            <button class="filter-btn" data-category="template">قوالب مشاريع</button>
+            <button class="filter-btn" data-category="grant">منح وتدريب</button>
+        </div>
+        <div id="resourcesGrid" class="resources-grid">
+            <!-- Resources will be loaded here via JS -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2025 YH Directory | Created by <strong>Eng Youssef Hassan</strong> | جميع الحقوق محفوظة</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem;">🚀 تم التحديث أسبوعيًا - أكثر من 50 مورد وجاري الإضافة</p>
+    </div>
+
+    <script>
+        // Resources Database
+        const resources = [
+            // شهادات مجانية
+            { title: "Google Project Management", category: "certificate", desc: "شهادة معتمدة من Google في إدارة المشاريع", link: "https://www.coursera.org/google-project-management" },
+            { title: "Harvard CS50", category: "certificate", desc: "أقوى كورس في علوم الحاسب بشهادة مجانية", link: "https://www.edx.org/cs50" },
+            { title: "SolidWorks Associate", category: "certificate", desc: "شهادة احترافية في التصميم الميكانيكي", link: "https://www.solidworks.com/certification" },
+            { title: "AutoCAD Electrical", category: "certificate", desc: "شهادة في التصميم الكهربائي", link: "https://www.autodesk.com/certification" },
+            { title: "PMP Basics", category: "certificate", desc: "أساسيات إدارة المشاريع الاحترافية", link: "https://www.pmi.org/certifications" },
+            
+            // قنوات يوتيوب
+            { title: "Engineering Explained", category: "youtube", desc: "شرح المفاهيم الهندسية بطريقة مبسطة", link: "https://youtube.com/engineeringexplained" },
+            { title: "Practical Engineering", category: "youtube", desc: "الهندسة المدنية والتطبيقات العملية", link: "https://youtube.com/practicalengineering" },
+            { title: "The Efficient Engineer", category: "youtube", desc: "ميكانيكا المواد والهياكل", link: "https://youtube.com/efficientengineer" },
+            { title: "ElectroBOOM", category: "youtube", desc: "كهرباء وهندسة كهربائية بطريقة ممتعة", link: "https://youtube.com/electroboom" },
+            { title: "Real Engineering", category: "youtube", desc: "هندسة الطيران والأنظمة المعقدة", link: "https://youtube.com/realengineering" },
+            
+            // كتب PDF
+            { title: "Engineering Mathematics", category: "book", desc: "كتاب رياضيات هندسية PDF", link: "https://openlibrary.org/books/engineering-mathematics" },
+            { title: "Machinery's Handbook", category: "book", desc: "مرجع التصميم الميكانيكي", link: "https://archive.org/details/machineryshandbook" },
+            { title: "Electrical Engineering 101", category: "book", desc: "أساسيات الكهرباء للمبتدئين", link: "https://www.electrical101.com/books" },
+            { title: "Reinforced Concrete Design", category: "book", desc: "تصميم الخرسانة المسلحة", link: "https://archive.org/details/concrete-design" },
+            { title: "Thermodynamics Fundamentals", category: "book", desc: "أساسيات الديناميكا الحرارية", link: "https://openstax.org/details/books/thermodynamics" },
+            
+            // قوالب مشاريع
+            { title: "Project Report Template", category: "template", desc: "قالب تقرير مشروع التخرج", link: "#" },
+            { title: "Excel Engineering Calculator", category: "template", desc: "آلة حاسبة هندسية بإكسل", link: "#" },
+            { title: "CAD Drawing Template", category: "template", desc: "قالب رسم أوتوكاد", link: "#" },
+            { title: "Gantt Chart Template", category: "template", desc: "قالب جدول زمني للمشاريع", link: "#" },
+            { title: "Engineering CV Template", category: "template", desc: "قالب سيرة ذاتية للمهندسين", link: "#" },
+            
+            // منح وتدريب
+            { title: "DAAD Scholarship", category: "grant", desc: "منح دراسية في ألمانيا للمهندسين", link: "https://www.daad.de" },
+            { title: "Fulbright Egypt", category: "grant", desc: "منح التبادل الثقافي للمهندسين المصريين", link: "https://fulbright-egypt.org" },
+            { title: "NI Higher Diploma", category: "grant", desc: "دبلومة مهنية في الهندسة الصناعية", link: "#" },
+            { title: "MIT OpenCourseWare", category: "grant", desc: "كورسات معهد ماساتشوستس مجانًا", link: "https://ocw.mit.edu" },
+            { title: "Stanford Online", category: "grant", desc: "كورسات هندسية مجانية من ستانفورد", link: "https://online.stanford.edu" }
+        ];
+
+        let currentCategory = "all";
+        let searchTerm = "";
+
+        function renderResources() {
+            const filtered = resources.filter(resource => {
+                const matchCategory = currentCategory === "all" || resource.category === currentCategory;
+                const matchSearch = resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                    resource.desc.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            const grid = document.getElementById("resourcesGrid");
+            const countSpan = document.getElementById("resourceCount");
+            countSpan.innerText = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; grid-column: 1/-1; padding: 3rem; color: #94a3b8;">❌ لا توجد موارد مطابقة للبحث</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(resource => {
+                let categoryLabel = "";
+                switch(resource.category) {
+                    case "certificate": categoryLabel = "📜 شهادة مجانية"; break;
+                    case "youtube": categoryLabel = "▶️ قناة يوتيوب"; break;
+                    case "book": categoryLabel = "📚 كتاب PDF"; break;
+                    case "template": categoryLabel = "📄 قالب مشروع"; break;
+                    case "grant": categoryLabel = "🎓 منحة تدريبية"; break;
+                    default: categoryLabel = "🔗 مورد";
+                }
+                return `
+                    <div class="resource-card">
+                        <div class="resource-category">${categoryLabel}</div>
+                        <div class="resource-title">${resource.title}</div>
+                        <div class="resource-desc">${resource.desc}</div>
+                        <a href="${resource.link}" target="_blank" class="resource-link">زيارة المورد →</a>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Event Listeners
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchTerm = e.target.value;
+            renderResources();
+        });
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCategory = btn.getAttribute("data-category");
+                renderResources();
+            });
+        });
+
+        // Initial render
+        renderResources();
+    </script>
+</body>
+</html>
